@@ -29,10 +29,11 @@ return {
 
 	{
 		name = "render-markdown",
-		src = gh("MeanderingProgrammer/markdown.nvim"),
+		src = gh("MeanderingProgrammer/render-markdown.nvim"),
+		dependencies = { "nvim-web-devicons" },
 		lazy = {
 			filetype = { "markdown" },
-			dependencies = { "nvim-tree/nvim-web-devicons" },
+			cmd = { "RenderMarkdown" },
 		},
 		config = function()
 			require("render-markdown").setup({})

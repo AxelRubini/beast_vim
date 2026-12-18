@@ -28,6 +28,9 @@ for k, v in pairs(vim.log.levels) do
 end
 
 function methods.normalize_level(level)
+	if level == vim.NIL then
+		return "INFO"
+	end
 	if type(level) == "number" then
 		level = level_names[level] or "INFO"
 		---@cast level string

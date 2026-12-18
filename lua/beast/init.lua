@@ -41,6 +41,8 @@ function M.setup(opts)
 	require("beast.visibility").setup(cfg.visibility)
 
 	_G.Util = require("beast.util") ---@type Beast.Util
+  Util.root.setup()
+
 	_G.Theme = Util.mod("beast.theme") ---@type Beast.Theme
 	_G.Key = Util.mod("beast.libs.key") ---@type Beast.Key
 	_G.View = Util.mod("beast.libs.view") ---@type Beast.View
@@ -377,7 +379,7 @@ function M.setup(opts)
 				name = "InsertEnter",
 				defer = false,
 				cond = function()
-					return vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= ""
+					return vim.bo.buftype == "" 
 				end,
 			},
 			{ name = "CmdlineEnter", defer = false },
@@ -448,6 +450,7 @@ function M.setup(opts)
 	_G.gh = function(x) return "https://github.com/" .. x end
 
 	packer.setup(cfg.packer or {})
+	require("beast.languages").setup()
 
 	cfg.starter.keys[#cfg.starter.keys + 1] = { verb = "press", key = "<leader>p", desc = "to manage plugins" }
 	cfg.starter.keys[#cfg.starter.keys + 1] = { verb = "press", key = "<leader>f", desc = "to find files" }

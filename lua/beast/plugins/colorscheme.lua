@@ -5,11 +5,11 @@ return {
 		src = gh("loctvl842/monokai-pro.nvim"),
 		-- Defer full theme initialization until UI is ready to reduce startup cost
 		-- lazy = { event = "UIEnter" },
-		lazy = nil,
+		lazy = false,
 		config = function()
 			local mp = require("monokai-pro")
 			mp.setup({
-				transparent_background = false,
+				transparent_background = true,
 				-- Avoid forcing devicons integration at startup; it will activate when devicons loads
 				devicons = true,
 				-- Apply core first, then lazily apply plugin integrations

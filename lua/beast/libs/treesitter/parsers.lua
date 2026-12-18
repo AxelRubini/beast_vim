@@ -7,6 +7,7 @@
 
 ---@class Beast.Treesitter.ParserInfo
 ---@field url string GitHub repo URL
+---@field generate? boolean Generate parser.c before compilation
 ---@field revision? string Git tag/branch/SHA (default: "HEAD")
 ---@field location? string Subdirectory within the repo containing the grammar
 
@@ -24,6 +25,15 @@ local M = {
 	lua = {
 		url = "https://github.com/tree-sitter-grammars/tree-sitter-lua",
 		revision = "10fe0054734eec83049514ea2e718b2a56acd0c9",
+	},
+	latex = {
+		url = "https://github.com/latex-lsp/tree-sitter-latex",
+		revision = "fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9",
+		generate = true,
+	},
+	bibtex = {
+		url = "https://github.com/latex-lsp/tree-sitter-bibtex",
+		revision = "8d04ed27b3bc7929f14b7df9236797dab9f3fa66",
 	},
 	python = {
 		url = "https://github.com/tree-sitter/tree-sitter-python",
@@ -138,6 +148,11 @@ local M = {
 		url = "https://github.com/tree-sitter/tree-sitter-ocaml",
 		revision = "5a979b3ec7f1fe990b8e8c4412294a0cf7228e45",
 		location = "grammars/ocaml",
+	},
+	ocaml_interface = {
+		url = "https://github.com/tree-sitter/tree-sitter-ocaml",
+		revision = "5a979b3ec7f1fe990b8e8c4412294a0cf7228e45",
+		location = "grammars/interface",
 	},
 	scala = {
 		url = "https://github.com/tree-sitter/tree-sitter-scala",

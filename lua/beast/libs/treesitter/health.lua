@@ -53,7 +53,8 @@ function M.check()
 	if #ensure == 0 then
 		health.info("ensure_installed is empty (using only pre-installed parsers)")
 	else
-		for _, lang in ipairs(ensure) do
+		for _, entry in ipairs(ensure) do
+      local lang = type(entry) == "table" and entry[1] or entry
 			local has = pcall(vim.treesitter.language.inspect, lang)
 			if has then
 				health.ok(string.format("Parser available: %s", lang))
